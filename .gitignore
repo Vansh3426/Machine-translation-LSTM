@@ -1,3 +1,4 @@
 data 
 __init__.py
 __pycache__
+seq2seq.pth
