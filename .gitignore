@@ -2,3 +2,6 @@ data
 __init__.py
 __pycache__
 seq2seq.pth
+eng_vocab1.json
+hin_vocab1.json
+*.pth
