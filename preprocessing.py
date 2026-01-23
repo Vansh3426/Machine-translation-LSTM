@@ -1,5 +1,6 @@
 import torch 
 import csv
+import json
 import transformers
 from transformers import AutoTokenizer
 import pandas as pd
@@ -16,10 +17,10 @@ path ="Sequence_model/data/Dataset_English_Hindi.csv"
 df = pd.read_csv(path)
 
 text_full=(df["English"].astype(str)).tolist()
-text =text_full[:20000]
+text =text_full[:15000]
 
 target_full=(df['Hindi'].astype(str)).tolist()
-target=target_full[:30000]
+target=target_full[:20000]
 
 eng_vocab ={ '<pad>':0, '<unk>':1, '<sos>':2, '<eos>':3}
 hin_vocab ={ '<pad>':0, '<unk>':1, '<sos>':2, '<eos>':3}
@@ -38,6 +39,16 @@ def dictionary(list,vocab,nlp):
 
 eng_vocab = dictionary(text,eng_vocab ,nlp_en)
 hin_vocab = dictionary(target,hin_vocab,nlp_hi)
+
+# with open('eng_vocab1.json', 'w', encoding='utf-8') as f:
+#     json.dump(eng_vocab, f, ensure_ascii=False, indent=4)
+
+# # Save hin_vocab
+# with open('hin_vocab1.json', 'w', encoding='utf-8') as f:
+#     json.dump(hin_vocab, f, ensure_ascii=False, indent=4)
+
+# print("Vocabularies saved successfully!")
+
 
 eng_vocab_size =len(eng_vocab)
 hin_vocab_size =len(hin_vocab)
@@ -102,10 +113,10 @@ def size(text):
     return max(size_list)
 
 # eng_max_length = size(eng_tokenized_sentence)
-eng_max_length = 50
+eng_max_length = 25
 # print(eng_max_length)
 # hin_max_length = size(hin_tokenized_sentence)
-hin_max_length = 75
+hin_max_length = 25
 # print(hin_max_length)
 
 
