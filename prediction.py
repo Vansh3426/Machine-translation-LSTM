@@ -9,7 +9,7 @@ device = "cuda" if torch.cuda.is_available() else "cpu"
 torch.manual_seed(42)
 torch.cuda.manual_seed(34)
 
-src = [" what you will eat today ?"]
+src = ["i forget"]
 
 src = tokenize(src,nlp_en)
 src = text_to_index(src ,eng_vocab)
@@ -20,15 +20,15 @@ src =torch.tensor(src).to(device)
 
 
 model =seq2seq().to(device)
-model.load_state_dict(torch.load('Sequence_model/seq2seq.pth'))
+model.load_state_dict(torch.load('Sequence_model/seq2seq(1).pth'))
 model.eval()
 
 max_length=30
 SOS_idx =2
 EOS_idx =3
+PAD_IDX = 0
 
-
-def Index_to_key(vocab):
+def Index_to_key(hin_vocab):
     reverse_hin_vocab ={}
      
     for key,value in hin_vocab.items():
@@ -66,7 +66,7 @@ def prediction(src ,SOS_idx ,EOS_idx):
             next_token = pred
             token_idx = next_token.item()  
             
-            if token_idx == EOS_idx:
+            if token_idx in [ EOS_idx ,PAD_IDX]:
                 
                 break
             generated_tokens.append(token_idx)
