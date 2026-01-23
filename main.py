@@ -137,7 +137,7 @@ if __name__  == '__main__':
 
         if avg_loss < best_loss:
             best_loss = avg_loss
-            torch.save(model.state_dict(), "seq2seq.pth")
+            torch.save(model.state_dict(), "Sequence_model/seq2seq(1).pth")
 
         
         
